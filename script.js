@@ -18,6 +18,7 @@ class Calculator {
     this.operation = null;
     this.shouldResetDisplay = false;
     this.hasError = false;
+    this.formulaDisplayElement.innerText = '';
     this.updateDisplay();
   }
 
