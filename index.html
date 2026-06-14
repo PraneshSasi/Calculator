@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Premium Glassmorphic Calculator</title>
+  
+  <!-- Google Fonts for premium typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Ambient background glow elements for premium aesthetic -->
+  <div class="glow-orb orb-1"></div>
+  <div class="glow-orb orb-2"></div>
+
+  <main class="calculator-app">
+    <header class="app-header">
+      <h1>CalcNeo</h1>
+      <p class="app-subtitle">Sleek. Precise. Interactive.</p>
+    </header>
+
+    <div class="calculator" role="application" aria-label="Calculator App">
+      <!-- Calculator Display -->
+      <div class="calculator-display">
+        <div class="formula-history" id="formula-display" aria-live="polite" aria-label="Equation History"></div>
+        <div class="primary-input" id="input-display" aria-live="polite" aria-label="Current Value">0</div>
+      </div>
+
+      <!-- Calculator Keypad -->
+      <div class="calculator-keypad" id="calculator-keypad">
+        <!-- Row 1: Actions & Operations -->
+        <button type="button" class="btn btn-action" data-action="clear" aria-label="Clear All">AC</button>
+        <button type="button" class="btn btn-action" data-action="delete" aria-label="Delete last digit">⌫</button>
+        <button type="button" class="btn btn-action" data-action="percent" aria-label="Percent">%</button>
+        <button type="button" class="btn btn-operator" data-operator="divide" aria-label="Divide">÷</button>
+
+        <!-- Row 2: Numbers & Operations -->
+        <button type="button" class="btn btn-num" data-number="7">7</button>
+        <button type="button" class="btn btn-num" data-number="8">8</button>
+        <button type="button" class="btn btn-num" data-number="9">9</button>
+        <button type="button" class="btn btn-operator" data-operator="multiply" aria-label="Multiply">×</button>
+
+        <!-- Row 3: Numbers & Operations -->
+        <button type="button" class="btn btn-num" data-number="4">4</button>
+        <button type="button" class="btn btn-num" data-number="5">5</button>
+        <button type="button" class="btn btn-num" data-number="6">6</button>
+        <button type="button" class="btn btn-operator" data-operator="subtract" aria-label="Subtract">−</button>
+
+        <!-- Row 4: Numbers & Operations -->
+        <button type="button" class="btn btn-num" data-number="1">1</button>
+        <button type="button" class="btn btn-num" data-number="2">2</button>
+        <button type="button" class="btn btn-num" data-number="3">3</button>
+        <button type="button" class="btn btn-operator" data-operator="add" aria-label="Add">+</button>
+
+        <!-- Row 5: Decimals, Signs, and Equal -->
+        <button type="button" class="btn btn-action" data-action="toggle-sign" aria-label="Toggle Positive/Negative">±</button>
+        <button type="button" class="btn btn-num" data-number="0">0</button>
+        <button type="button" class="btn btn-num" data-number=".">.</button>
+        <button type="button" class="btn btn-equals" data-action="calculate" aria-label="Equals">=</button>
+      </div>
+    </div>
+
+    <!-- Keyboard shortcuts helper footer -->
+    <footer class="app-footer">
+      <div class="shortcuts-helper">
+        <span>Keyboard Active: Digits, <kbd>+</kbd> <kbd>-</kbd> <kbd>*</kbd> <kbd>/</kbd> <kbd>Enter</kbd> <kbd>Backspace</kbd> <kbd>Esc</kbd></span>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Application Logic -->
+  <script src="script.js"></script>
+</body>
+</html>
