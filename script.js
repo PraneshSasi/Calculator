@@ -13,7 +13,7 @@ class Calculator {
    * Resets the entire calculator state.
    */
   clear() {
-    this.currentOperand = '0';
+    this.currentOperand = '';
     this.previousOperand = '';
     this.operation = null;
     this.shouldResetDisplay = false;
@@ -32,10 +32,10 @@ class Calculator {
       return;
     }
     
-    if (this.currentOperand === '0') return;
+    if (this.currentOperand === '') return;
     
     if (this.currentOperand.length === 1) {
-      this.currentOperand = '0';
+      this.currentOperand = '';
     } else {
       this.currentOperand = this.currentOperand.slice(0, -1);
     }
@@ -58,14 +58,17 @@ class Calculator {
     // Handle decimal constraints
     if (number === '.' && this.currentOperand.includes('.')) return;
     
+    // If empty and typing '.', prepend a '0'
+    if (number === '.' && this.currentOperand === '') {
+      this.currentOperand = '0.';
+      this.updateDisplay();
+      return;
+    }
+
     // Prevent multiple leading zeros
     if (number === '0' && this.currentOperand === '0') return;
 
-    if (this.currentOperand === '0' && number !== '.') {
-      this.currentOperand = number;
-    } else {
-      this.currentOperand = this.currentOperand + number;
-    }
+    this.currentOperand = this.currentOperand + number;
     this.updateDisplay();
   }
 
@@ -220,7 +223,7 @@ class Calculator {
    * Updates display text nodes and manages UI horizontal scroll behavior.
    */
   updateDisplay() {
-    this.inputDisplayElement.innerText = this.currentOperand || '0';
+    this.inputDisplayElement.innerText = this.currentOperand;
 
     // Proactively scroll the input to the right so new typed characters are visible
     this.inputDisplayElement.scrollLeft = this.inputDisplayElement.scrollWidth;
